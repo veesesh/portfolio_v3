@@ -8,6 +8,12 @@
  * instantly and cannot show a logged-out state to one visitor and a logged-in
  * one to another.
  *
+ * A link with `data-preview-text` instead (the email address) gets the same
+ * panel shrunk to a single line of text: nothing to screenshot, just the address.
+ * With a copy icon beside it, clicking such a link copies the text instead of
+ * following it, and the label says so. That only happens where the label can be
+ * seen (a real pointer); on touch screens the link still opens the mail app.
+ *
  * One panel serves every link on the page: the handler swaps its contents and
  * moves it, rather than each link carrying a hidden copy of its own.
  */
@@ -17,6 +23,16 @@
   <div class="preview__chrome">
     <span class="preview__dots"><i></i><i></i><i></i></span>
     <span class="preview__url"></span>
+    <span class="preview__copy" aria-hidden="true">
+      <svg class="preview__icon preview__icon--copy" viewBox="0 0 16 16" width="13" height="13"
+        ><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"></rect><path
+          d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"
+        ></path></svg
+      >
+      <svg class="preview__icon preview__icon--done" viewBox="0 0 16 16" width="13" height="13"
+        ><path d="M3 8.5l3 3 7-7"></path></svg
+      >
+    </span>
   </div>
   <div class="preview__shot">
     <img alt="" decoding="async" />
@@ -80,10 +96,19 @@
 
     const show = (link: HTMLElement, x: number, y: number) => {
       const src = link.dataset.preview;
-      if (!src) return;
+      const text = link.dataset.previewText;
+      if (!src && !text) return;
       active = link;
-      img.src = src;
-      urlEl.textContent = pretty(link.getAttribute("href") ?? "");
+      delete panel.dataset.copied;
+      if (text) {
+        panel.dataset.mode = "text";
+        img.removeAttribute("src");
+        urlEl.textContent = text;
+      } else {
+        delete panel.dataset.mode;
+        img.src = src!;
+        urlEl.textContent = pretty(link.getAttribute("href") ?? "");
+      }
       // Jump to the first position instead of gliding in from wherever the
       // last preview was left.
       place(x, y);
@@ -99,13 +124,13 @@
     };
 
     document.addEventListener("pointerover", (event) => {
-      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview]");
+      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview], [data-preview-text]");
       if (!link || link === active) return;
       show(link, event.clientX, event.clientY);
     });
 
     document.addEventListener("pointerout", (event) => {
-      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview]");
+      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview], [data-preview-text]");
       if (link && link === active) hide();
     });
 
@@ -117,18 +142,36 @@
 
     // Keyboard users get the same preview, parked beside the link itself.
     document.addEventListener("focusin", (event) => {
-      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview]");
+      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview], [data-preview-text]");
       if (!link) return;
       const r = link.getBoundingClientRect();
       show(link, r.left, r.bottom);
     });
 
     document.addEventListener("focusout", (event) => {
-      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview]");
+      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview], [data-preview-text]");
       if (link && link === active) hide();
     });
 
     window.addEventListener("scroll", () => { if (active) hide(); }, { passive: true });
+
+    // Click (or Enter) on a text link copies the text rather than following it.
+    document.addEventListener("click", async (event) => {
+      const link = (event.target as Element | null)?.closest<HTMLElement>("[data-preview-text]");
+      const text = link?.dataset.previewText;
+      if (!link || !text || !navigator.clipboard) return;
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch {
+        // Copy refused (permissions, insecure context): fall back to the mail app.
+        window.location.href = link.getAttribute("href") ?? "";
+        return;
+      }
+      if (active !== link) show(link, event.clientX, event.clientY);
+      panel.dataset.copied = "";
+      urlEl.textContent = "Copied!";
+    });
   }
 </script>
 
@@ -199,6 +242,60 @@
     height: 100%;
     object-fit: cover;
     object-position: top center;
+  }
+
+  /* Text mode: just the address, no fake browser around it. */
+  .preview[data-mode="text"] {
+    width: auto;
+    max-width: min(24rem, 80vw);
+    border-radius: 8px;
+  }
+
+  .preview[data-mode="text"] .preview__dots,
+  .preview[data-mode="text"] .preview__shot {
+    display: none;
+  }
+
+  .preview[data-mode="text"] .preview__chrome {
+    padding: 0.4rem 0.55rem;
+  }
+
+  .preview[data-mode="text"] .preview__url {
+    background: none;
+    padding: 0;
+    color: #f2f2f7;
+    font-size: 0.78rem;
+  }
+
+  .preview__copy {
+    display: none;
+    flex: none;
+    color: #a1a1a6;
+  }
+
+  .preview[data-mode="text"] .preview__copy {
+    display: inline-flex;
+  }
+
+  .preview__icon {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .preview__icon--done,
+  .preview[data-copied] .preview__icon--copy {
+    display: none;
+  }
+
+  .preview[data-copied] .preview__icon--done {
+    display: block;
+  }
+
+  .preview[data-copied] .preview__copy {
+    color: #32d74b;
   }
 
   @media (prefers-reduced-motion: reduce) {

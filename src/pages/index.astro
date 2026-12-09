@@ -74,6 +74,7 @@ const links = profileLinks.map((link) => ({
             href={link.href}
             data-sfx="nav"
             data-preview={link.preview}
+            data-preview-text={link.href.startsWith("mailto:") ? link.href.slice(7) : undefined}
             target={link.href.startsWith("http") ? "_blank" : undefined}
             rel={link.href.startsWith("http") ? "noreferrer" : undefined}
           >
