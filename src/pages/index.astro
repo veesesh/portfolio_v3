@@ -59,7 +59,10 @@ const links = profileLinks.map((link) => ({
         >{about.lead.after}{" "}
         {about.now.before}<a href={about.now.link.href} data-sfx="nav" target="_blank" rel="noreferrer"
           >{about.now.link.label}<span class="sr-only"> (opens in a new tab)</span></a
-        >{about.now.after}{" "}
+        >{about.now.after}
+      </p>
+
+      <p class="lede hero__intro">
         {about.outside.before}<a href={about.outside.link.href} data-sfx="nav" target="_blank" rel="noreferrer"
           >{about.outside.link.label}<span class="sr-only"> (opens in a new tab)</span></a
         >{about.outside.after}
