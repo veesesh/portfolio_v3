@@ -50,7 +50,7 @@ const lead = {
 };
 
 export const about = {
-  greeting: "hey, nice to e-meet you!",
+  greeting: "hey, nice to meet you!",
   lead,
   /**
    * Split so the second half can be marked. The first is the version everyone
@@ -64,15 +64,22 @@ export const about = {
   now: {
     before: "Currently having a good time at ",
     link: { label: "Devfolio", href: "https://devfolio.co" },
-    after:
-      ", trying to make the builder experience a little better. Outside work, I mostly try to catch up on sleep.",
+    after: ", where I work across community and operations to make the builder experience better.",
+  },
+  /** Same shape as `now`: split around its one link. */
+  outside: {
+    before:
+      "Outside work, I spend an unreasonable amount of time falling into internet rabbit holes and learning about things I absolutely did not need to know. Some of it eventually ends up on ",
+    link: { label: "Vee\u2019s Basement", href: "https://t.me/veesays" },
+    after: ".",
   },
 } as const;
 
 /** The plain-text description. */
 export const aboutPlain =
   `${about.greeting} ${lead.before}${lead.pop}${lead.after} ` +
-  `${about.now.before}${about.now.link.label}${about.now.after}`;
+  `${about.now.before}${about.now.link.label}${about.now.after} ` +
+  `${about.outside.before}${about.outside.link.label}${about.outside.after}`;
 
 /**
  * Which page-heading treatment is live, site-wide.
