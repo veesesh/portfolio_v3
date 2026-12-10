@@ -14,6 +14,8 @@
 
 <h2 id="at-devfolio">At Devfolio <img src="/images/logos/devfolio.png" alt="" class="note__logo" /></h2>
 
+<p class="note__aside">Devfolio is a hackathon hosting platform and a community of 1M+ builders across the globe acting as a central hub for the hackathon ecosystem, bringing together builders, organizers, communities, and partners to discover, host, manage, and participate in hackathons.</p>
+
 I've been around hackathons since 2020. They got me my first job.
 
 At [Devfolio](https://devfolio.co), I manage bits of almost everything: community, ops, support, initiatives & student programs, video editing, photography and everything else in between.

@@ -770,7 +770,6 @@ button {
 }
 
 .page-head p {
-  max-width: 62ch;
   margin: 0.9rem 0 0;
   color: var(--muted);
   font-size: 0.98rem;
@@ -783,7 +782,6 @@ button {
    Not scoped: this styles HTML rendered from markdown at runtime.
 ------------------------------------------------------------------ */
 .prose {
-  max-width: 40rem;
   padding-block: 0.5rem 1.75rem;
   color: var(--muted);
   font-size: 0.95rem;
@@ -903,7 +901,6 @@ button {
 }
 
 .note p {
-  max-width: 62ch;
   margin: 0 0 1.15rem;
   text-wrap: pretty;
 }
@@ -921,7 +918,6 @@ button {
 
 .note li {
   position: relative;
-  max-width: 60ch;
   text-wrap: pretty;
 }
 
@@ -1117,6 +1113,16 @@ select,
   height: 0.88em;
   margin-left: 0.3em;
   vertical-align: -0.11em;
+}
+
+/* A quiet line of context straight under a heading: smaller, italic and set
+   close to it, so it reads as a caption rather than the start of the text. */
+.note .note__aside {
+  margin: -0.55rem 0 1.6rem;
+  color: var(--faint);
+  font-size: 0.86rem;
+  font-style: italic;
+  line-height: 1.6;
 }
 
 /* AWS ships a wordmark rather than a square mark, so it comes down a little to
