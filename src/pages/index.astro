@@ -8,6 +8,7 @@ import LinkRow from "../components/LinkRow.astro";
 import Bookshelf from "../components/Bookshelf.astro";
 import RainbowToggle from "../components/RainbowToggle.astro";
 import LinkPreview from "../components/LinkPreview.astro";
+import BrandIcon, { type BrandName } from "../components/BrandIcon.astro";
 import { about, aboutPlain, profileLinks, site, stripPhotos } from "../data/site";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -35,8 +36,21 @@ const posts = (await getCollection("writing"))
  * the data alone would hand a visitor an empty browser frame for any link whose
  * image had not been added yet, which looks broken rather than unfinished.
  */
+/** Which logo sits in front of each profile link, matched on its address. */
+const iconFor = (href: string): BrandName | undefined =>
+  href.startsWith("mailto:")
+    ? "gmail"
+    : href.includes("github.com")
+      ? "github"
+      : href.includes("x.com")
+        ? "x"
+        : href.includes("linkedin.com")
+          ? "linkedin"
+          : undefined;
+
 const links = profileLinks.map((link) => ({
   ...link,
+  icon: iconFor(link.href),
   preview:
     link.preview && existsSync(join(process.cwd(), "public", link.preview))
       ? link.preview
@@ -57,9 +71,9 @@ const links = profileLinks.map((link) => ({
             >{about.quote.head} <mark>{about.quote.tail}</mark></span
           ></span
         >{about.lead.after}{" "}
-        {about.now.before}<a href={about.now.link.href} data-sfx="nav" target="_blank" rel="noreferrer"
+        {about.now.before}<span class="brand"><BrandIcon name="devfolio" /><a href={about.now.link.href} data-sfx="nav" target="_blank" rel="noreferrer"
           >{about.now.link.label}<span class="sr-only"> (opens in a new tab)</span></a
-        >{about.now.after}
+        ></span>{about.now.after}
       </p>
 
       <p class="lede hero__intro">
@@ -78,6 +92,7 @@ const links = profileLinks.map((link) => ({
             target={link.href.startsWith("http") ? "_blank" : undefined}
             rel={link.href.startsWith("http") ? "noreferrer" : undefined}
           >
+            {link.icon && <BrandIcon name={link.icon} />}
             {link.label}
             {link.href.startsWith("http") && <span class="sr-only"> (opens in a new tab)</span>}
           </a>
@@ -90,7 +105,7 @@ const links = profileLinks.map((link) => ({
       */}
       <p class="hero__hint">
         drop a hi on{" "}
-        <a href={site.telegram.href} data-sfx="nav" target="_blank" rel="noreferrer"
+        <BrandIcon name="telegram" /><a href={site.telegram.href} data-sfx="nav" target="_blank" rel="noreferrer"
           >telegram<span class="sr-only"> (opens in a new tab)</span></a
         ><span class="hero__shortcut">; press <kbd>T</kbd></span>
       </p>
@@ -265,7 +280,19 @@ const links = profileLinks.map((link) => ({
     margin-top: 1.6rem;
   }
 
+  /* On the home page the sections are told apart by spacing alone, with no rule between them. */
+  .section {
+    border-top: none;
+  }
+
+  /* A logo and its name never part at a line break. */
+  .brand {
+    white-space: nowrap;
+  }
+
   .hero__links a {
+    display: inline-flex;
+    align-items: center;
     font-family: var(--mono);
     font-size: 0.78rem;
     color: var(--muted);
@@ -273,6 +300,12 @@ const links = profileLinks.map((link) => ({
     padding-block: 0.3rem;
     border-bottom: 1px solid transparent;
     transition: color 130ms ease, border-color 130ms ease;
+  }
+
+  /* In the quieter rows the logo takes the link's own colour, hover included. */
+  .hero__links a :global(.brand-icon),
+  .hero__hint :global(.brand-icon) {
+    color: currentColor;
   }
 
   .hero__links a:hover {

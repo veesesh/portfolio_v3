@@ -17,7 +17,7 @@ import { Content } from "../../notes/build.md";
     `.note` is a global class rather than a scoped one: this markup is rendered
     from markdown at runtime and never passes through Astro's scoping.
   */}
-  <div class="section column note">
+  <div class="section column note note--no-arrows">
     <Content />
   </div>
 </BaseLayout>

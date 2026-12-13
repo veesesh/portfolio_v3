@@ -52,9 +52,9 @@
   --style-bg: #f0eeea;
   --style-glow: #b8a06a;
 
-  --display: "Bricolage Grotesque Variable", "Bricolage Grotesque", ui-sans-serif,
-    system-ui, sans-serif;
-  --sans: "Geist Variable", Geist, ui-sans-serif, system-ui, sans-serif;
+  /* Allo by Josh Puckett (SIL Open Font License), for headings and text alike. */
+  --display: Allo, ui-sans-serif, system-ui, sans-serif;
+  --sans: Allo, ui-sans-serif, system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --column: min(100% - 2.5rem, 46rem);
@@ -62,6 +62,25 @@
 
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
 
+}
+
+/* Trimmed to Latin, punctuation and arrows to keep it light. The variable
+   file covers every weight, and its optical size follows the text size. */
+@font-face {
+  font-family: Allo;
+  src: url("/fonts/Allo-Variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* A true oblique, so italic text is drawn rather than slanted by the browser. */
+@font-face {
+  font-family: Allo;
+  src: url("/fonts/Allo-Oblique.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
 }
 
 @font-face {
@@ -960,6 +979,11 @@ button {
   vertical-align: 0.08em;
 }
 
+/* The Build page reads cleaner without them; the underline alone marks a link. */
+.note--no-arrows a[target="_blank"]::after {
+  content: none;
+}
+
 /* ------------------------------------------------------------------
    Page heading icon
    The canvas is created by the pixel engine and never carries Astro's
@@ -1110,9 +1134,9 @@ select,
 .note__logo {
   display: inline-block;
   width: auto;
-  height: 0.88em;
-  margin-left: 0.3em;
-  vertical-align: -0.11em;
+  height: 1em;
+  margin-right: 0.35em;
+  vertical-align: -0.125em;
 }
 
 /* A quiet line of context straight under a heading: smaller, italic and set
@@ -1128,8 +1152,8 @@ select,
 /* AWS ships a wordmark rather than a square mark, so it comes down a little to
    sit level with the type beside it. */
 .note__logo--wide {
-  height: 0.72em;
-  vertical-align: -0.05em;
+  height: 0.78em;
+  vertical-align: -0.06em;
 }
 
 /* Same behaviour as the hero phrase: hoverable, and focusable so it is not a
