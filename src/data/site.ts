@@ -31,7 +31,7 @@ export const site = {
   aliasNote: "Hey, my real name is Veesesh but I also go by Vee. That's my alias",
   role: "Community and Operations, Devfolio",
   location: "Hyderabad / Bengaluru",
-  email: "curiousvee19@gmail.com",
+  email: "veesesh1912@gmail.com",
   /** The keyboard shortcut in the footer opens this. */
   telegram: { label: "Telegram", handle: "@veesesh", href: "https://t.me/veesesh" },
 } as const;
@@ -111,7 +111,7 @@ export const profileLinks: readonly SiteLink[] = [
     href: "https://www.linkedin.com/in/vee19/",
     preview: "/images/previews/linkedin.png",
   },
-  { label: "Email", href: "mailto:curiousvee19@gmail.com" },
+  { label: "Email", href: "mailto:veesesh1912@gmail.com" },
 ];
 
 /** Public Spotify source; swapping the playlist only requires changing this URL. */
