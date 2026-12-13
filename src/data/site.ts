@@ -34,6 +34,8 @@ export const site = {
   email: "veesesh1912@gmail.com",
   /** The keyboard shortcut in the footer opens this. */
   telegram: { label: "Telegram", handle: "@veesesh", href: "https://t.me/veesesh" },
+  /** The hero's "drop a hi" line and the T shortcut both open this. */
+  twitter: { label: "Twitter", href: "https://x.com/vee19twt" },
 } as const;
 
 /**
@@ -112,6 +114,7 @@ export const profileLinks: readonly SiteLink[] = [
     preview: "/images/previews/linkedin.png",
   },
   { label: "Email", href: "mailto:veesesh1912@gmail.com" },
+  { label: "Résumé", href: "/resume.pdf" },
 ];
 
 /** Public Spotify source; swapping the playlist only requires changing this URL. */

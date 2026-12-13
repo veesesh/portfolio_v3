@@ -77,16 +77,16 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
         {profileLinks.map((link) => (
           <a
             href={link.href}
+            id={link.href === site.twitter.href ? "twitter-dm" : undefined}
             data-sfx="nav"
-            target={link.href.startsWith("http") ? "_blank" : undefined}
-            rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+            target={/^http|\.pdf$/.test(link.href) ? "_blank" : undefined}
+            rel={/^http|\.pdf$/.test(link.href) ? "noreferrer" : undefined}
           >
             {link.label}
-            {link.href.startsWith("http") && <span class="sr-only"> (opens in a new tab)</span>}
+            {/^http|\.pdf$/.test(link.href) && <span class="sr-only"> (opens in a new tab)</span>}
           </a>
         ))}
         <a
-          id="telegram-dm"
           href={site.telegram.href}
           data-sfx="nav"
           target="_blank"
@@ -101,7 +101,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 
     <script>
       /*
-       * Press T anywhere to open a Telegram DM.
+       * Press T anywhere to open Twitter (X).
        *
        * A bare key rather than a chord on purpose: Cmd/Ctrl+T is reserved by
        * every browser for "new tab" and cannot be intercepted by a page, so a
@@ -130,7 +130,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
         if (document.querySelector("dialog[open]")) return;
 
         event.preventDefault();
-        document.getElementById("telegram-dm")?.click();
+        document.getElementById("twitter-dm")?.click();
       });
     </script>
   </body>

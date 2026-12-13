@@ -38,7 +38,9 @@ const posts = (await getCollection("writing"))
  */
 /** Which logo sits in front of each profile link, matched on its address. */
 const iconFor = (href: string): BrandName | undefined =>
-  href.startsWith("mailto:")
+  href.endsWith(".pdf")
+    ? "resume"
+    : href.startsWith("mailto:")
     ? "gmail"
     : href.includes("github.com")
       ? "github"
@@ -89,12 +91,12 @@ const links = profileLinks.map((link) => ({
             data-sfx="nav"
             data-preview={link.preview}
             data-preview-text={link.href.startsWith("mailto:") ? link.href.slice(7) : undefined}
-            target={link.href.startsWith("http") ? "_blank" : undefined}
-            rel={link.href.startsWith("http") ? "noreferrer" : undefined}
+            target={/^http|\.pdf$/.test(link.href) ? "_blank" : undefined}
+            rel={/^http|\.pdf$/.test(link.href) ? "noreferrer" : undefined}
           >
             {link.icon && <BrandIcon name={link.icon} />}
             {link.label}
-            {link.href.startsWith("http") && <span class="sr-only"> (opens in a new tab)</span>}
+            {/^http|\.pdf$/.test(link.href) && <span class="sr-only"> (opens in a new tab)</span>}
           </a>
         ))}
       </nav>
@@ -105,8 +107,8 @@ const links = profileLinks.map((link) => ({
       */}
       <p class="hero__hint">
         drop a hi on{" "}
-        <BrandIcon name="telegram" /><a href={site.telegram.href} data-sfx="nav" target="_blank" rel="noreferrer"
-          >telegram<span class="sr-only"> (opens in a new tab)</span></a
+        <BrandIcon name="x" /><a href={site.twitter.href} data-sfx="nav" target="_blank" rel="noreferrer"
+          >twitter<span class="sr-only"> (opens in a new tab)</span></a
         ><span class="hero__shortcut">; press <kbd>T</kbd></span>
       </p>
     </div>
@@ -219,13 +221,13 @@ const links = profileLinks.map((link) => ({
       <h3 class="lens__title">Through my lens</h3>
       <p class="lens__note">
         I&rsquo;ve put up some shots and video edits.{" "}
-        <a href="/pictures#pictures-elsewhere" data-sfx="nav">See them <span aria-hidden="true">→</span></a>
+        <a href="/pictures#pictures-elsewhere" data-sfx="nav">See them</a>
       </p>
     </div>
   </section>
 
   <section class="section column" aria-label="Other parts of my life">
-    <a class="life-link" href="/life" data-sfx="row">Other parts of my life <span aria-hidden="true">→</span></a>
+    <a class="life-link" href="/life" data-sfx="row">Other parts of my life</a>
   </section>
 
   <LinkPreview />
@@ -280,9 +282,11 @@ const links = profileLinks.map((link) => ({
     margin-top: 1.6rem;
   }
 
-  /* On the home page the sections are told apart by spacing alone, with no rule between them. */
+  /* On the home page the sections are told apart by spacing alone, with no rule
+     between them, and closer together than elsewhere so the page reads as one piece. */
   .section {
     border-top: none;
+    padding-block: clamp(1.5rem, 3vw, 2.1rem);
   }
 
   /* A logo and its name never part at a line break. */
@@ -448,8 +452,39 @@ const links = profileLinks.map((link) => ({
 
   .lens__note a {
     color: var(--accent);
-    text-underline-offset: 0.2em;
+    text-decoration-color: var(--rule-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
     white-space: nowrap;
+    transition: text-decoration-color 130ms ease;
+  }
+
+  .lens__note a:hover {
+    text-decoration-color: var(--accent);
+  }
+
+  /*
+   * No arrows on the home page. A quiet underline under each linked title, and
+   * under the "see everything" links, says there is more behind it; it darkens
+   * on hover.
+   */
+  .rows :global(.row__arrow),
+  .section :global(.see-all span[aria-hidden="true"]) {
+    display: none;
+  }
+
+  .rows :global(.row__link .row__title),
+  .section :global(.see-all) {
+    text-decoration: underline;
+    text-decoration-color: var(--rule-strong);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+    transition: color 130ms ease, text-decoration-color 130ms ease;
+  }
+
+  .rows :global(.row__link:hover .row__title),
+  .section :global(.see-all:hover) {
+    text-decoration-color: var(--accent);
   }
 
   .build-note,

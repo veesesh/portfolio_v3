@@ -1,0 +1,200 @@
+---
+/**
+ * The real X posts, with a grey placeholder card in each box until X has drawn
+ * it, so nothing jumps or sits empty while X loads.
+ */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { podcastEpisodes as episodes, podcastSeries as series } from "../../data/podcasts";
+---
+
+<BaseLayout title="Podcasts" description="Kaali Peeli Podcasts, from Vee's work on Devfolio's creative and media side.">
+  <header class="page-head column">
+    <h1>Podcasts</h1>
+    <p>
+      Contributed to Devfolio&rsquo;s creative and media efforts through{" "}
+      <a href={series} target="_blank" rel="noreferrer"
+        >Kaali Peeli Podcasts<span class="sr-only"> (opens in a new tab)</span></a
+      >.
+    </p>
+    <p>
+      In the lead-up to{" "}
+      <a href="https://devcon.org/en/" target="_blank" rel="noreferrer"
+        >Devcon 8<span class="sr-only"> (opens in a new tab)</span></a
+      >{" "}and{" "}
+      <a href="https://ethindia.co/" target="_blank" rel="noreferrer"
+        >ETHIndia 2026<span class="sr-only"> (opens in a new tab)</span></a
+      >, the team had a lot of fun dreaming up ways to bring the excitement from around the world to
+      ETHIndia&rsquo;s home ground. Kaali Peeli Podcasts was one of them, and a whole different
+      experience for us as well. It started with a random idea: we scouted throughout the day to find
+      the right taxi for our needs, kitted it out with our camera gear and, of course, our whole zeal,
+      then brought together a bunch of builders to experience Mumbai rides as they talked about their
+      journeys in the space and their expectations for Devcon.
+    </p>
+  </header>
+
+  <section class="section column podcasts" aria-label="Episodes">
+    {episodes.map((href) => (
+      <div class="ep">
+        <div class="ep__skeleton" aria-hidden="true">
+          <div class="sk-head"><span class="sk-avatar"></span><span class="sk-lines"><span></span><span></span></span></div>
+          <span class="sk-line"></span>
+          <span class="sk-line"></span>
+          <span class="sk-line sk-line--short"></span>
+          <span class="sk-media"></span>
+          <span class="sk-line sk-line--short"></span>
+        </div>
+        <blockquote class="twitter-tweet" data-dnt="true" data-theme="light" data-width="550">
+          <a href={href} target="_blank" rel="noreferrer">View this episode on X</a>
+        </blockquote>
+      </div>
+    ))}
+  </section>
+
+  <script is:inline>
+    // Drop each placeholder as soon as X has drawn the post over it.
+    window.twttr = window.twttr || { _e: [], ready: function (f) { this._e.push(f); } };
+    window.twttr.ready(function (twttr) {
+      twttr.events.bind("rendered", function (event) {
+        var box = event.target && event.target.closest(".ep");
+        if (box) box.classList.add("is-ready");
+      });
+    });
+  </script>
+  <script is:inline async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</BaseLayout>
+
+<style>
+  .page-head a {
+    color: var(--ink);
+    font-weight: 500;
+    text-decoration-color: color-mix(in oklab, var(--ink) 40%, transparent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+  }
+
+  .page-head p + p {
+    margin-top: 0.9rem;
+  }
+
+  /* No rule under the heading here, and the posts start soon after the text. */
+  .podcasts {
+    border-top: none;
+    padding-top: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  @media (max-width: 700px) {
+    .podcasts {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Placeholder and post share one cell, so the post lands exactly where the
+     placeholder was. */
+  .ep {
+    display: grid;
+    min-width: 0;
+  }
+
+  .ep > :global(*) {
+    grid-area: 1 / 1;
+    min-width: 0;
+  }
+
+  .ep__skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding: 1rem;
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    background: var(--page);
+    transition: opacity 250ms var(--ease);
+  }
+
+  .ep.is-ready .ep__skeleton {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .sk-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .sk-avatar,
+  .sk-lines span,
+  .sk-line,
+  .sk-media {
+    display: block;
+    border-radius: 6px;
+    background: linear-gradient(90deg, var(--accent-soft) 0%, color-mix(in srgb, var(--ink) 5%, transparent) 50%, var(--accent-soft) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  .sk-avatar {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+  }
+
+  .sk-lines {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .sk-lines span {
+    width: 6rem;
+    height: 0.6rem;
+  }
+
+  .sk-lines span + span {
+    width: 4.5rem;
+  }
+
+  .sk-line {
+    height: 0.7rem;
+  }
+
+  .sk-line--short {
+    width: 55%;
+  }
+
+  .sk-media {
+    aspect-ratio: 16 / 9;
+    border-radius: 10px;
+    margin-block: 0.3rem;
+  }
+
+  @keyframes shimmer {
+    from { background-position: 100% 0; }
+    to { background-position: -100% 0; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sk-avatar,
+    .sk-lines span,
+    .sk-line,
+    .sk-media {
+      animation: none;
+    }
+  }
+
+  /* The bare link X starts from stays out of sight under the placeholder. */
+  .ep :global(blockquote.twitter-tweet) {
+    margin: 0;
+    opacity: 0;
+  }
+
+  .ep :global(.twitter-tweet-rendered) {
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+</style>

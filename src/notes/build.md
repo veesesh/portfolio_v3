@@ -28,6 +28,9 @@ I have a hard time staying in one lane, but one thing is common:
 
 I have contributed to builder initiatives across formats, geographies and <span class="hint" tabindex="0" aria-describedby="train-note">occasionally modes of transport<span class="hint__card" id="train-note" role="tooltip">A hackathon on a moving train. <a href="https://devfolio.co/blog/we-turned-a-train-into-indias-first-moving-web3-hackathon-and-it-was-beautifully-chaotic/" target="_blank" rel="noreferrer">BlockTrain</a>.</span></span>.
 
+- ETHIndia 2026 ([website](https://ethindia.co/), [recap blog](https://devfolio.co/blog/ethindia-2026/))
+    - Designed and produced the [Ethereum India Magazine](https://ethindia.co/ethereum-india-magazine)
+    - Contributed to Devfolio’s creative and media efforts through [Kaali Peeli Podcasts](/podcasts)
 - 3 with <img src="/images/logos/claude.png" alt="" class="note__logo" />Anthropic
     - [Build India](https://buildindia2026.devfolio.co/): a builder-first AI sprint focused on products made for Indian realities;
     - [Push to Prod](https://push-to-prod.devfolio.co/) Hackathon with Genspark & Anthropic (Singapore)
@@ -64,7 +67,7 @@ I began treating those repetitions as systems-design opportunities, and here's w
 
 ### Community Experiments
 
-- Vibe With Hermes Agent:
+- [Vibe With Hermes Agent](https://x.com/devfolio/status/2064314008984006973):
     - Using Hermes internally eventually evolved into a small, hands-on meetup focused on building agents with your own context.
     - This was probably the first event where I genuinely felt like I was doing everything: planning, organising, comms, programming, running the workshop, helping builders, and photographing the thing when I had a free hand *(felt like a single-man army)*
         - blog [here](https://devfolio.co/blog/vibe-with-hermes-agent/)
@@ -72,6 +75,9 @@ I began treating those repetitions as systems-design opportunities, and here's w
 - [HMF, Hack Make Fix](https://devfolio.co/blog/the-first-edition-of-our-hardware/)
     - A small hardware-focused experiment I helped organise.
     - Captured the event ([photo gallery](https://www.playbook.com/s/devfolio/WJNkW5QDRKxqppgiAzr4wDBH))
+- [Fruit Flyathon](https://x.com/devfolio/status/2100488283491041439):
+    - A fun, experimental hackathon that I independently hosted end to end.
+    - Inspired by [Google Research](https://x.com/GoogleResearch)’s map of an adult male fruit fly’s brain and nervous system, builders spent the day running experiments on the fruit-fly connectome.
 
 ## Personal Projects
 
