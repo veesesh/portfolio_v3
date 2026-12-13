@@ -9,13 +9,7 @@ import { podcastEpisodes as episodes, podcastSeries as series } from "../../data
 
 <BaseLayout title="Podcasts" description="Kaali Peeli Podcasts, from Vee's work on Devfolio's creative and media side.">
   <header class="page-head column">
-    <h1>Podcasts</h1>
-    <p>
-      Contributed to Devfolio&rsquo;s creative and media efforts through{" "}
-      <a href={series} target="_blank" rel="noreferrer"
-        >Kaali Peeli Podcasts<span class="sr-only"> (opens in a new tab)</span></a
-      >.
-    </p>
+    <h1>Kaali Peeli Podcasts</h1>
     <p>
       In the lead-up to{" "}
       <a href="https://devcon.org/en/" target="_blank" rel="noreferrer"
@@ -24,7 +18,10 @@ import { podcastEpisodes as episodes, podcastSeries as series } from "../../data
       <a href="https://ethindia.co/" target="_blank" rel="noreferrer"
         >ETHIndia 2026<span class="sr-only"> (opens in a new tab)</span></a
       >, the team had a lot of fun dreaming up ways to bring the excitement from around the world to
-      ETHIndia&rsquo;s home ground. Kaali Peeli Podcasts was one of them, and a whole different
+      ETHIndia&rsquo;s home ground.{" "}
+      <a href={series} target="_blank" rel="noreferrer"
+        >Kaali Peeli Podcasts<span class="sr-only"> (opens in a new tab)</span></a
+      >{" "}was one of them, and a whole different
       experience for us as well. It started with a random idea: we scouted throughout the day to find
       the right taxi for our needs, kitted it out with our camera gear and, of course, our whole zeal,
       then brought together a bunch of builders to experience Mumbai rides as they talked about their
@@ -32,7 +29,9 @@ import { podcastEpisodes as episodes, podcastSeries as series } from "../../data
     </p>
   </header>
 
-  <section class="section column podcasts" aria-label="Episodes">
+  <h2 class="column episodes-title" id="episodes">The rides I took to the edit table</h2>
+
+  <section class="section column podcasts" aria-labelledby="episodes">
     {episodes.map((href) => (
       <div class="ep">
         <div class="ep__skeleton" aria-hidden="true">
@@ -72,14 +71,20 @@ import { podcastEpisodes as episodes, podcastSeries as series } from "../../data
     text-underline-offset: 0.22em;
   }
 
-  .page-head p + p {
-    margin-top: 0.9rem;
+  /* A step down from the page heading, introducing the grid below it. */
+  .episodes-title {
+    margin-top: clamp(1.25rem, 3vw, 2rem);
+    margin-bottom: 0;
+    font-family: var(--display);
+    font-size: clamp(1.15rem, 2.4vw, 1.35rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   /* No rule under the heading here, and the posts start soon after the text. */
   .podcasts {
     border-top: none;
-    padding-top: 0.5rem;
+    padding-top: 1rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.25rem;
